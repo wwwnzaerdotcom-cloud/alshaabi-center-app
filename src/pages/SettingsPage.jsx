@@ -1,10 +1,25 @@
 import { useState } from 'react';
-import { Settings, Smartphone, Monitor, Moon, Sun, AppWindow, Store, CheckCircle2 } from 'lucide-react';
+import {
+  Settings,
+  Smartphone,
+  Monitor,
+  Moon,
+  Sun,
+  Download,
+  Store,
+  CheckCircle2,
+  Copy,
+  Check,
+  WifiOff,
+} from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import { useData } from '../context/DataContext';
 
-export default function SettingsPage({ onInstallApp, isInstalled }) {
+export const APK_DOWNLOAD_URL =
+  'https://github.com/wwwnzaerdotcom-cloud/alshaabi-center-app/raw/main/alshaabi-center.apk';
+
+export default function SettingsPage({ isNativeApp }) {
   const { darkMode, toggleTheme } = useTheme();
   const { deviceMode, changeDeviceMode } = useAuth();
   const { data, updateSettings } = useData();
@@ -12,6 +27,7 @@ export default function SettingsPage({ onInstallApp, isInstalled }) {
   const [storeName, setStoreName] = useState(data.settings?.storeName || 'مركز الشعبي');
   const [phone, setPhone] = useState(data.settings?.phone || '');
   const [saved, setSaved] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const handleSave = (e) => {
     e.preventDefault();
@@ -20,29 +36,55 @@ export default function SettingsPage({ onInstallApp, isInstalled }) {
     setTimeout(() => setSaved(false), 3000);
   };
 
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(APK_DOWNLOAD_URL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {}
+  };
+
   return (
     <div className="max-w-2xl mx-auto space-y-6">
-      <div className="p-5 rounded-2xl bg-gradient-to-l from-honey-500 to-honey-600 text-white shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
-          <h3 className="font-extrabold text-base">تثبيت تطبيق مركز الشعبي على جهازك</h3>
-          <p className="text-xs text-honey-100 mt-1">
-            {isInstalled
-              ? 'التطبيق مثبّت بالفعل على جهازك ويعمل الآن بدون إنترنت 100%.'
-              : 'ثبّت التطبيق مباشرة على شاشة الهاتف أو الكمبيوتر ليعمل بدون إنترنت بالكامل.'}
-          </p>
+      {/* قسم تحميل تطبيق الأندرويد بدون إنترنت */}
+      <div className="p-5 rounded-2xl bg-gradient-to-l from-honey-500 to-honey-600 text-white shadow-md space-y-4">
+        <div className="flex items-start gap-3">
+          <div className="p-2.5 rounded-xl bg-white/20 shrink-0">
+            <WifiOff className="w-6 h-6 text-white" />
+          </div>
+          <div>
+            <h3 className="font-extrabold text-base">تطبيق مركز الشعبي (يعمل بدون إنترنت 100%)</h3>
+            <p className="text-xs text-honey-100 mt-1 leading-relaxed">
+              {isNativeApp
+                ? 'أنت تستخدم تطبيق الأندرويد المثبّت حالياً. يمكنك تحديثه لأحدث إصدار أو نسخ رابط التحميل لمشاركته.'
+                : 'حمّل التطبيق وثبّته على هاتفك الأندرويد لتسجيل المبيعات والفواتير في أي وقت بدون إنترنت.'}
+            </p>
+          </div>
         </div>
-        {!isInstalled && (
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <a
+            href={APK_DOWNLOAD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-earth-900 font-extrabold text-xs shadow hover:bg-stone-100 transition"
+          >
+            <Download className="w-4 h-4 text-honey-600" />
+            {isNativeApp ? 'تحديث التطبيق (APK)' : 'تنزيل التطبيق بدون نت (APK)'}
+          </a>
+
           <button
             type="button"
-            onClick={onInstallApp}
-            className="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-earth-900 font-extrabold text-xs shadow hover:bg-stone-100 transition"
+            onClick={handleCopyLink}
+            className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs transition"
           >
-            <AppWindow className="w-4 h-4 text-honey-600" />
-            تثبيت التطبيق الآن
+            {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+            {copied ? 'تم نسخ الرابط!' : 'نسخ رابط التحميل'}
           </button>
-        )}
+        </div>
       </div>
 
+      {/* إعدادات العرض والمظهر */}
       <div className="p-5 rounded-2xl bg-white dark:bg-earth-900 border border-stone-200 dark:border-earth-800 space-y-4">
         <div className="flex items-center gap-2">
           <Settings className="w-5 h-5 text-honey-500" />
@@ -76,6 +118,7 @@ export default function SettingsPage({ onInstallApp, isInstalled }) {
         </div>
       </div>
 
+      {/* بيانات المركز والفواتير */}
       <form
         onSubmit={handleSave}
         className="p-5 rounded-2xl bg-white dark:bg-earth-900 border border-stone-200 dark:border-earth-800 space-y-4"
