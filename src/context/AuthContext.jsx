@@ -2,6 +2,9 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import {
   onAuthStateChanged,
   signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
   signOut,
   setPersistence,
   browserLocalPersistence,
@@ -43,7 +46,33 @@ export function AuthProvider({ children }) {
     setLoading(false);
   };
 
+  const loginWithEmail = async (email, password) => {
+    localStorage.removeItem(LOCAL_USER_KEY);
+    await setPersistence(auth, browserLocalPersistence);
+    await signInWithEmailAndPassword(auth, email.trim(), password);
+  };
+
+  const registerWithEmail = async (name, email, password) => {
+    localStorage.removeItem(LOCAL_USER_KEY);
+    await setPersistence(auth, browserLocalPersistence);
+    const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+    if (name?.trim()) {
+      await updateProfile(cred.user, { displayName: name.trim() });
+    }
+    await setDoc(
+      doc(db, 'users', cred.user.uid),
+      {
+        uid: cred.user.uid,
+        name: name?.trim() || 'مستخدم',
+        email: cred.user.email,
+        lastLogin: serverTimestamp(),
+      },
+      { merge: true }
+    );
+  };
+
   const loginWithGoogle = async () => {
+    localStorage.removeItem(LOCAL_USER_KEY);
     await setPersistence(auth, browserLocalPersistence);
     await signInWithPopup(auth, googleProvider);
   };
@@ -96,6 +125,8 @@ export function AuthProvider({ children }) {
         deviceMode,
         changeDeviceMode,
         loginOffline,
+        loginWithEmail,
+        registerWithEmail,
         loginWithGoogle,
         logout,
       }}

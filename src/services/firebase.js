@@ -4,7 +4,7 @@ import { initializeFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: "AIzaSyD1OJ268ORpRyDZLMJwXs1flsht6-kAcbU",
-  authDomain: "alshaabi-center.firebaseapp.com",
+  authDomain: "alshaabi-center.web.app",
   projectId: "alshaabi-center",
   storageBucket: "alshaabi-center.firebasestorage.app",
   messagingSenderId: "650205791585",
