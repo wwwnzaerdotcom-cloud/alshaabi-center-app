@@ -40,6 +40,17 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Generate Android App Icon & Splash Background
+        continue-on-error: true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          rsvg-convert -w 1024 -h 1024 assets/icon.svg -o assets/icon-only.png
+          cp assets/icon-only.png assets/icon.png
+          rsvg-convert -w 2732 -h 2732 assets/splash.svg -o assets/splash.png
+          rsvg-convert -w 2732 -h 2732 assets/splash-dark.svg -o assets/splash-dark.png
+          npx --yes @capacitor/assets generate --android
+
       - name: Build Android APK
         run: |
           cd android

@@ -22,7 +22,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-stone-50 dark:bg-earth-950 text-earth-900 dark:text-stone-100">
+    <div className="min-h-screen flex items-center justify-center p-4 login-honey-bg text-earth-900 dark:text-stone-100">
       <div className="w-full max-w-md p-6 rounded-3xl bg-white dark:bg-earth-900 border border-stone-200 dark:border-earth-800 shadow-xl space-y-6">
         <div className="text-center space-y-2">
           <div className="w-16 h-16 mx-auto rounded-2xl bg-honey-500 text-white flex items-center justify-center shadow-lg">

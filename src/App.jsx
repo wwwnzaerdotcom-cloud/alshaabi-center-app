@@ -114,7 +114,7 @@ function AppShell() {
 
   return (
     <div
-      className={`min-h-screen flex bg-stone-50 dark:bg-earth-950 text-earth-900 dark:text-stone-100 ${
+      className={`min-h-screen flex honeycomb-bg text-earth-900 dark:text-stone-100 ${
         deviceMode === 'mobile' ? 'max-w-md mx-auto shadow-2xl' : ''
       }`}
     >
