@@ -3,8 +3,7 @@ import { Hexagon, WifiOff, LogIn, UserPlus, Mail, Lock, User } from 'lucide-reac
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
-  const { loginOffline, loginWithEmail, registerWithEmail, loginWithGoogle } = useAuth();
-  const isNativeApp = Boolean(window.Capacitor?.isNativePlatform?.());
+  const { loginOffline, loginWithEmail, registerWithEmail } = useAuth();
 
   const [isRegister, setIsRegister] = useState(false);
   const [name, setName] = useState('');
@@ -20,15 +19,15 @@ export default function LoginPage() {
       case 'auth/user-not-found':
         return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
       case 'auth/email-already-in-use':
-        return 'هذا البريد مسجّل مسبقاً، اختر «تسجيل الدخول» بدلاً من إنشاء حساب.';
+        return 'هذا البريد مسجّل مسبقاً، اختر «تسجيل الدخول» بدلاً من حساب جديد.';
       case 'auth/weak-password':
-        return 'كلمة المرور ضعيفة، يجب أن تكون 6 أحرف أو أرقام على الأقل.';
+        return 'كلمة المرور قصيرة، يجب أن تكون 6 أحرف أو أرقام على الأقل.';
       case 'auth/invalid-email':
         return 'صيغة البريد الإلكتروني غير صحيحة.';
       case 'auth/network-request-failed':
-        return 'لا يوجد اتصال بالإنترنت، يمكنك استخدام «الدخول السريع بدون نت» بالأسفل.';
+        return 'لا يوجد اتصال بالإنترنت، استخدم «الدخول السريع بدون نت» بالأسفل.';
       default:
-        return 'تعذر تسجيل الدخول، تأكد من تفعيل البريد وكلمة المرور ومن اتصالك بالإنترنت.';
+        return 'تعذر تسجيل الدخول، تأكد من تفعيل Email/Password ومن اتصالك بالإنترنت.';
     }
   };
 
@@ -50,15 +49,6 @@ export default function LoginPage() {
     }
   };
 
-  const handleGoogleLogin = async () => {
-    setError('');
-    try {
-      await loginWithGoogle();
-    } catch {
-      setError('تعذر الدخول بحساب Google، استخدم البريد وكلمة المرور أو الدخول بدون نت.');
-    }
-  };
-
   return (
     <div className="min-h-screen flex items-center justify-center p-4 login-honey-bg text-earth-900 dark:text-stone-100">
       <div className="w-full max-w-md p-6 rounded-3xl bg-white/95 dark:bg-earth-900/95 backdrop-blur border border-stone-200 dark:border-earth-800 shadow-xl space-y-5">
@@ -72,7 +62,6 @@ export default function LoginPage() {
           </p>
         </div>
 
-        {/* التبديل بين تسجيل الدخول وإنشاء حساب */}
         <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-stone-100 dark:bg-earth-950">
           <button
             type="button"
@@ -113,7 +102,7 @@ export default function LoginPage() {
             <Mail className="w-4 h-4 text-stone-400 absolute right-3.5 top-3.5" />
             <input
               type="email"
-              placeholder="البريد الإلكتروني (مثال: name@gmail.com)"
+              placeholder="البريد الإلكتروني"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full pr-10 pl-3 py-3 rounded-xl border border-stone-300 dark:border-earth-800 bg-stone-50 dark:bg-earth-950 text-sm"
@@ -163,17 +152,6 @@ export default function LoginPage() {
           <WifiOff className="w-4 h-4" />
           الدخول السريع (بدون إنترنت 100%)
         </button>
-
-        {!isNativeApp && (
-          <button
-            type="button"
-            onClick={handleGoogleLogin}
-            className="w-full py-2.5 px-4 rounded-xl bg-stone-100 dark:bg-earth-800 hover:bg-stone-200 dark:hover:bg-earth-800/80 font-bold text-xs flex items-center justify-center gap-2 transition"
-          >
-            <LogIn className="w-4 h-4 text-honey-600" />
-            تسجيل الدخول بحساب Google (للمتصفح)
-          </button>
-        )}
 
         <p className="text-[11px] text-center text-stone-400">
           تطوير: نزار الشعبي • جميع الحقوق محفوظة لمركز الشعبي

@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import {
   onAuthStateChanged,
-  signInWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   updateProfile,
@@ -10,7 +9,7 @@ import {
   browserLocalPersistence,
 } from 'firebase/auth';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
-import { auth, db, googleProvider } from '../services/firebase';
+import { auth, db } from '../services/firebase';
 
 const AuthContext = createContext();
 const LOCAL_USER_KEY = 'alshaabi_local_user';
@@ -71,12 +70,6 @@ export function AuthProvider({ children }) {
     );
   };
 
-  const loginWithGoogle = async () => {
-    localStorage.removeItem(LOCAL_USER_KEY);
-    await setPersistence(auth, browserLocalPersistence);
-    await signInWithPopup(auth, googleProvider);
-  };
-
   const logout = async () => {
     localStorage.removeItem(LOCAL_USER_KEY);
     setUser(null);
@@ -99,7 +92,6 @@ export function AuthProvider({ children }) {
               uid: currentUser.uid,
               name: currentUser.displayName || 'مستخدم',
               email: currentUser.email,
-              photoURL: currentUser.photoURL || '',
               lastLogin: serverTimestamp(),
             },
             { merge: true }
@@ -127,7 +119,6 @@ export function AuthProvider({ children }) {
         loginOffline,
         loginWithEmail,
         registerWithEmail,
-        loginWithGoogle,
         logout,
       }}
     >
