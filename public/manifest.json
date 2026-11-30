@@ -1,0 +1,29 @@
+{
+  "name": "مركز الشعبي للعسل والحُمّر",
+  "short_name": "مركز الشعبي",
+  "description": "نظام المحاسبة والمبيعات والمخزون لمركز الشعبي — يعمل بدون إنترنت",
+  "theme_color": "#d97706",
+  "background_color": "#fafaf9",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
